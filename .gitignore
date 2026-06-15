@@ -1,0 +1,48 @@
+# dependencies
+node_modules
+.pnpm-store
+
+# package manager cache
+.npm
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# build output
+dist
+storybook-static
+coverage
+
+# package archives
+*.tgz
+
+# TypeScript
+*.tsbuildinfo
+
+# Vite / test cache
+.vite
+.vite-temp
+.turbo
+
+# test reports
+playwright-report
+test-results
+
+# local env
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+
+.idea

@@ -1,0 +1,107 @@
+{
+  "name": "@eroyeroy/react-phone-mask",
+  "version": "1.0.0",
+  "description": "React phone input toolkit with ready UI, headless hook, country masks, formatting, validation and SSR-friendly API.",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "styles.css": [
+        "dist/styles.css.d.ts"
+      ]
+    }
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./styles.css": {
+      "types": "./dist/styles.css.d.ts",
+      "default": "./dist/styles.css"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vite build && node ./scripts/copy-cjs-types.mjs && node ./scripts/verify-dist.mjs",
+    "dev": "vite build --watch",
+    "dev:check": "tsx src/dev-check.ts",
+    "lint": "tsc --noEmit",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run --config vitest.config.ts",
+    "test:watch": "vitest --config vitest.config.ts",
+    "lint:package": "publint --strict && attw --pack . --exclude-entrypoints styles.css",
+    "pack:dry-run": "npm pack --dry-run",
+    "publish:dry-run": "npm publish --dry-run --access public",
+    "quality": "pnpm test && pnpm check-types && pnpm build && pnpm lint:package",
+    "prepublishOnly": "pnpm quality"
+  },
+  "keywords": [
+    "react",
+    "phone",
+    "phone-input",
+    "phone-mask",
+    "mask",
+    "typescript",
+    "input",
+    "country-code",
+    "libphonenumber",
+    "e164",
+    "accessible",
+    "headless",
+    "phone-format",
+    "validation",
+    "country-picker"
+  ],
+  "author": "EroyEroy",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "libphonenumber-js": "^1.11.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.0",
+    "@microsoft/api-extractor": "^7.58.0",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^25.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "jsdom": "^29.1.1",
+    "publint": "^0.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0",
+    "vite": "^7.0.0",
+    "vite-plugin-dts": "^4.0.0",
+    "vitest": "^4.0.0"
+  }
+}

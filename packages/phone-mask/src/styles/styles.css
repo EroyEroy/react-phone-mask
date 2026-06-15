@@ -1,0 +1,443 @@
+.rpm-root,
+.rpm-root *,
+.rpm-countryDropdown,
+.rpm-countryDropdown * {
+  box-sizing: border-box;
+}
+
+.rpm-root {
+  --rpm-background: #ffffff;
+  --rpm-text-color: #111827;
+  --rpm-muted-text-color: #6b7280;
+  --rpm-border-color: #d1d5db;
+  --rpm-border-color-hover: #9ca3af;
+  --rpm-border-color-focus: #2563eb;
+  --rpm-border-color-error: #dc2626;
+  --rpm-disabled-background: #f3f4f6;
+  --rpm-disabled-text-color: #9ca3af;
+  --rpm-radius: 10px;
+  --rpm-height: 44px;
+  --rpm-font-size: 14px;
+  --rpm-label-font-size: 14px;
+  --rpm-message-font-size: 13px;
+
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  color: var(--rpm-text-color);
+  font-family: inherit;
+  text-align: left;
+}
+
+.rpm-label {
+  color: var(--rpm-text-color);
+  font-size: var(--rpm-label-font-size);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.rpm-requiredMark {
+  margin-left: 2px;
+  color: var(--rpm-border-color-error);
+}
+
+.rpm-control {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: var(--rpm-height);
+  overflow: hidden;
+  border: 1px solid var(--rpm-border-color);
+  border-radius: var(--rpm-radius);
+  background: var(--rpm-background);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+.rpm-control:hover {
+  border-color: var(--rpm-border-color-hover);
+}
+
+.rpm-control:focus-within {
+  border-color: var(--rpm-border-color-focus);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--rpm-border-color-focus) 18%, transparent);
+}
+
+.rpm-root[data-invalid="true"] .rpm-control {
+  border-color: var(--rpm-border-color-error);
+}
+
+.rpm-root[data-invalid="true"] .rpm-control:focus-within {
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--rpm-border-color-error) 16%, transparent);
+}
+
+.rpm-root[data-disabled="true"] .rpm-control {
+  background: var(--rpm-disabled-background);
+}
+
+.rpm-countryPicker {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.rpm-countryStatic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--rpm-height);
+  padding: 0 12px;
+  border-right: 1px solid var(--rpm-border-color);
+  border-radius: var(--rpm-radius) 0 0 var(--rpm-radius);
+  background: color-mix(in srgb, var(--rpm-border-color-focus) 4%, transparent);
+  color: var(--rpm-text-color);
+  font: inherit;
+  font-size: var(--rpm-font-size);
+  flex: 0 0 auto;
+}
+
+.rpm-countryStaticCode {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.rpm-countryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: var(--rpm-height);
+  gap: 8px;
+  border: 0;
+  border-right: 1px solid var(--rpm-border-color);
+  border-radius: var(--rpm-radius) 0 0 var(--rpm-radius);
+  outline: 0;
+  background: transparent;
+  color: var(--rpm-text-color);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--rpm-font-size);
+}
+
+.rpm-countryButton:hover {
+  background: color-mix(in srgb, var(--rpm-border-color-focus) 5%, transparent);
+}
+
+.rpm-countryButton:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--rpm-border-color-focus);
+}
+
+.rpm-countryButton:disabled {
+  color: var(--rpm-disabled-text-color);
+  cursor: not-allowed;
+}
+
+.rpm-countryButtonCode {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.rpm-countryButtonArrow {
+  width: 0;
+  height: 0;
+  border-top: 5px solid var(--rpm-muted-text-color);
+  border-right: 4px solid transparent;
+  border-left: 4px solid transparent;
+}
+
+.rpm-input {
+  flex: 1 1 auto;
+  width: 1%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: var(--rpm-height);
+  padding: 0 12px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--rpm-text-color);
+  font: inherit;
+  font-size: var(--rpm-font-size);
+}
+
+.rpm-input::placeholder {
+  color: var(--rpm-muted-text-color);
+}
+
+.rpm-input:disabled {
+  color: var(--rpm-disabled-text-color);
+  cursor: not-allowed;
+}
+
+.rpm-input:-webkit-autofill,
+.rpm-input:-webkit-autofill:hover,
+.rpm-input:-webkit-autofill:focus,
+.rpm-input:-webkit-autofill:active {
+  box-shadow: 0 0 0 1000px var(--rpm-background) inset;
+  -webkit-box-shadow: 0 0 0 1000px var(--rpm-background) inset;
+  -webkit-text-fill-color: var(--rpm-text-color);
+  caret-color: var(--rpm-text-color);
+  border: 0;
+  outline: 0;
+  transition:
+    background-color 9999s ease-in-out 0s,
+    color 9999s ease-in-out 0s;
+}
+
+.rpm-input:autofill {
+  box-shadow: 0 0 0 1000px var(--rpm-background) inset;
+  -webkit-text-fill-color: var(--rpm-text-color);
+  caret-color: var(--rpm-text-color);
+}
+
+.rpm-countryDropdown {
+  --rpm-background: #ffffff;
+  --rpm-text-color: #111827;
+  --rpm-muted-text-color: #6b7280;
+  --rpm-border-color: #d1d5db;
+  --rpm-border-color-hover: #9ca3af;
+  --rpm-border-color-focus: #2563eb;
+  --rpm-border-color-error: #dc2626;
+  --rpm-disabled-background: #f3f4f6;
+  --rpm-disabled-text-color: #9ca3af;
+  --rpm-radius: 10px;
+  --rpm-height: 44px;
+  --rpm-font-size: 14px;
+  --rpm-label-font-size: 14px;
+  --rpm-message-font-size: 13px;
+
+  position: fixed;
+  z-index: 1;
+  padding: 8px;
+  border: 1px solid var(--rpm-border-color);
+  border-radius: var(--rpm-radius);
+  background: var(--rpm-background);
+  color: var(--rpm-text-color);
+  font-family: inherit;
+  font-size: var(--rpm-font-size);
+  box-shadow:
+    0 20px 45px rgb(15 23 42 / 14%),
+    0 8px 18px rgb(15 23 42 / 8%);
+}
+
+.rpm-countrySearchWrapper {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.rpm-countrySearch {
+  width: 100%;
+  height: 38px;
+  padding: 0 36px 0 10px;
+  border: 1px solid var(--rpm-border-color);
+  border-radius: calc(var(--rpm-radius) - 2px);
+  outline: 0;
+  background: var(--rpm-background);
+  color: var(--rpm-text-color);
+  font: inherit;
+  font-size: var(--rpm-font-size);
+}
+
+.rpm-countrySearch:focus {
+  border-color: var(--rpm-border-color-focus);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--rpm-border-color-focus) 14%, transparent);
+}
+
+.rpm-countrySearchClearButton {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--rpm-muted-text-color);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rpm-countrySearchClearButton svg {
+  width: 12px;
+  height: 12px;
+}
+
+.rpm-countrySearchClearButton:hover,
+.rpm-countrySearchClearButton:focus-visible {
+  background: color-mix(
+    in srgb,
+    var(--rpm-border-color-focus) 10%,
+    transparent
+  );
+  color: var(--rpm-text-color);
+  outline: 0;
+}
+
+.rpm-countryList {
+  max-height: 240px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(
+      in srgb,
+      var(--rpm-border-color-focus) 45%,
+      transparent
+    )
+    transparent;
+}
+
+.rpm-countryList::-webkit-scrollbar {
+  width: 8px;
+}
+
+.rpm-countryList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.rpm-countryList::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--rpm-border-color-focus) 45%, transparent)
+    padding-box;
+}
+
+.rpm-countryList::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--rpm-border-color-focus) 65%, transparent)
+    padding-box;
+}
+
+.rpm-countryList[data-virtualized="true"] {
+  height: 240px;
+}
+
+.rpm-countryListInner {
+  position: relative;
+  min-width: 100%;
+}
+
+.rpm-countryOption[data-virtualized="true"] {
+  contain: layout style paint;
+}
+
+.rpm-countryOption {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+  gap: 10px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: calc(var(--rpm-radius) - 4px);
+  outline: 0;
+  background: transparent;
+  color: var(--rpm-text-color);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--rpm-font-size);
+  text-align: left;
+}
+
+.rpm-countryOption:hover,
+.rpm-countryOption:focus-visible {
+  background: color-mix(in srgb, var(--rpm-border-color-focus) 9%, transparent);
+}
+
+.rpm-countryOption[data-selected="true"] {
+  background: color-mix(
+    in srgb,
+    var(--rpm-border-color-focus) 13%,
+    transparent
+  );
+  color: var(--rpm-border-color-focus);
+}
+
+.rpm-countryOption[data-active="true"] {
+  background: color-mix(in srgb, var(--rpm-border-color-focus) 9%, transparent);
+}
+
+.rpm-countryOptionName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rpm-countryOptionCode {
+  color: var(--rpm-muted-text-color);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.rpm-countryEmpty {
+  padding: 12px;
+  color: var(--rpm-muted-text-color);
+  font-size: var(--rpm-font-size);
+}
+
+.rpm-helperText {
+  color: var(--rpm-muted-text-color);
+  font-size: var(--rpm-message-font-size);
+  line-height: 1.35;
+}
+
+.rpm-errorText {
+  color: var(--rpm-border-color-error);
+  font-size: var(--rpm-message-font-size);
+  line-height: 1.35;
+}
+
+.rpm-countryFlagSlot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 18px;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.rpm-countryFlagSlot img,
+.rpm-countryFlagSlot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rpm-countryFlagFallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 18px;
+  flex: 0 0 auto;
+  border: 1px solid var(--rpm-border-color);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--rpm-border-color-focus) 8%, transparent);
+  color: var(--rpm-text-color);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
