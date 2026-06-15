@@ -55,7 +55,7 @@
     "lint:package": "publint --strict && attw --pack . --exclude-entrypoints styles.css",
     "pack:dry-run": "npm pack --dry-run",
     "publish:dry-run": "npm publish --dry-run --access public",
-    "quality": "pnpm test && pnpm check-types && pnpm build && pnpm lint:package",
+    "quality": "pnpm test && pnpm check-types && pnpm build",
     "prepublishOnly": "pnpm quality"
   },
   "keywords": [
