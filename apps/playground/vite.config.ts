@@ -11,6 +11,7 @@ const phoneMaskEntryPath = fileURLToPath(
 );
 
 export default defineConfig({
+  base: "/react-phone-mask/",
   plugins: [react()],
   resolve: {
     alias: [
